@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дефектология — это интересно!</title>
+<style>
+  :root{
+    --bg:#f7f9fc;
+    --ink:#1f2a37;
+    --muted:#5b6b7f;
+    --accent:#2f6fed;
+    --accent-soft:#e8f0ff;
+    --card:#ffffff;
+    --line:#e3e9f2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;
+  }
+
+  /* Шапка */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;padding:12px 20px;
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  }
+  .nav button{
+    font:inherit;font-size:14px;font-weight:600;
+    color:var(--muted);background:transparent;
+    border:none;cursor:pointer;
+    padding:8px 14px;border-radius:999px;
+    transition:.2s;white-space:nowrap;
+  }
+  .nav button:hover{background:var(--accent-soft);color:var(--accent)}
+  .nav button.active{background:var(--accent);color:#fff}
+
+  /* Главный экран */
+  .hero{
+    min-height:78vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:60px 20px;
+    background:
+      radial-gradient(900px 400px at 50% -10%, var(--accent-soft), transparent 70%),
+      var(--bg);
+  }
+  .hero h1{
+    font-size:clamp(30px,6vw,60px);
+    line-height:1.15;letter-spacing:-.02em;
+    max-width:900px;
+  }
+  .hero h1 span{color:var(--accent)}
+  .hero p{
+    margin-top:18px;color:var(--muted);
+    font-size:clamp(15px,2vw,19px);max-width:640px;
+  }
+  .hero .hint{
+    margin-top:34px;color:var(--muted);font-size:14px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:10px 18px;
+  }
+
+  /* Контент */
+  main{max-width:860px;margin:0 auto;padding:20px 20px 80px}
+  section{
+    padding:56px 0;border-top:1px solid var(--line);
+  }
+  section:first-of-type{border-top:none}
+  section[hidden]{display:none}
+  h2{
+    font-size:clamp(22px,3.4vw,32px);
+    letter-spacing:-.01em;margin-bottom:18px;
+  }
+  h3{font-size:19px;margin:28px 0 10px}
+  p{margin-bottom:14px;color:var(--ink)}
+  .lead{font-size:18px;color:var(--muted)}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 24px;margin:18px 0;
+    box-shadow:0 4px 18px rgba(31,42,55,.04);
+  }
+
+  /* Сетка отраслей */
+  .grid{
+    display:grid;gap:16px;margin:22px 0;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  }
+  .grid .card{margin:0}
+  .grid .card h3{margin:0 0 8px;font-size:18px;color:var(--accent)}
+  .grid .card p{margin:0;color:var(--muted);font-size:15px}
+
+  /* Список терминов */
+  .terms{display:grid;gap:12px;margin:20px 0}
+  .term{
+    background:var(--card);border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    border-radius:12px;padding:16px 20px;
+  }
+  .term dt{font-weight:700;margin-bottom:4px}
+  .term dd{color:var(--muted);font-size:15px;margin:0}
+
+  /* Маркированные списки методов */
+  .methods{display:grid;gap:12px;margin:20px 0;list-style:none}
+  .methods li{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:16px 20px;
+  }
+  .methods strong{display:block;margin-bottom:4px;color:var(--accent)}
+  .methods span{color:var(--muted);font-size:15px}
+
+  footer{
+    text-align:center;color:var(--muted);font-size:13px;
+    padding:30px 20px 50px;border-top:1px solid var(--line);
+  }
+  @media (max-width:600px){
+    .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+    .hero{min-height:70vh}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Разделы сайта">
+    <button type="button" data-target="section-1" class="active">1. Определение и суть</button>
+    <button type="button" data-target="section-2">2. Основные разделы</button>
+    <button type="button" data-target="section-3">3. Ключевые понятия</button>
+    <button type="button" data-target="section-4">4. Методы работы</button>
+    <button type="button" data-target="section-5">5. Профессия сегодня</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Дефектология — <span>это интересно!</span></h1>
+  <p>Наука о возможностях, ресурсах и условиях полноценной жизни человека с нарушениями развития.</p>
+  <div class="hint">Выберите раздел в меню сверху</div>
+</section>
+
+<main>
+
+  <!-- 1 -->
+  <section id="section-1">
+    <h2>Определение и суть</h2>
+
+    <p class="lead">
+      Дефектология — это комплексная наука о психофизических особенностях развития людей
+      с нарушениями развития, а также о закономерностях их обучения, воспитания и социализации.
+      В России она исторически формировалась на стыке медицины, психологии и педагогики,
+      а её теоретическим фундаментом стали труды Л. С. Выготского.
+    </p>
+
+    <h3>Что изучает дефектология</h3>
+    <p>
+      Дефектология (от лат. <em>defectus</em> — недостаток и греч. <em>logos</em> — учение)
+      изучает психофизические особенности развития детей с психическими и (или) физическими
+      недостатками, закономерности их обучения и воспитания. В центре внимания — не сам «дефект»
+      как нарушение, а человек с этим нарушением, его возможности, ресурсы и условия, необходимые
+      для полноценной жизни в обществе.
+    </p>
+
+    <div class="card">
+      <h3 style="margin-top:0">Идея Л. С. Выготского</h3>
+      <p style="margin-bottom:0">
+        Ключевая идея, заложенная Л. С. Выготским, которого называют «отцом» современной
+        дефектологической науки, заключается в том, что дефект не является только недостатком.
+        Он вызывает вторичные изменения, но одновременно стимулирует компенсаторные процессы.
+        Задача дефектологии — помочь человеку «обойти» первичный дефект, опираясь на сохранные
+        функции и формируя обходные пути развития.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="section-2" hidden>
+    <h2>Основные разделы (отрасли)</h2>
+
+    <p>
+      Дефектология подразделяется на несколько крупных отраслей, которые иногда называют
+      «дефектологическим квадратом»:
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Сурдопедагогика</h3>
+        <p>Изучает проблемы воспитания и обучения людей с нарушениями слуха (глухих, слабослышащих, оглохших).</p>
+      </div>
+      <div class="card">
+        <h3>Тифлопедагогика</h3>
+        <p>Разрабатывает проблемы воспитания и обучения лиц с глубокими нарушениями зрения.</p>
+      </div>
+      <div class="card">
+        <h3>Олигофренопедагогика</h3>
+        <p>Занимается вопросами образования, воспитания и коррекции недостатков развития людей с интеллектуальной недостаточностью (умственной отсталостью).</p>
+      </div>
+      <div class="card">
+        <h3>Логопедия</h3>
+        <p>Изучает нарушения речи при нормальном слухе и разрабатывает способы их предупреждения и исправления.</p>
+      </div>
+    </div>
+
+    <p>
+      Помимо этого, активно развиваются направления, связанные с нарушениями функций
+      опорно-двигательного аппарата, расстройствами аутистического спектра (РАС)
+      и другими категориями.
+    </p>
+  </section>
+
+  <!-- 3 -->
+  <section id="section-3" hidden>
+    <h2>Ключевые понятия и термины</h2>
+
+    <p>
+      В дефектологии используется свой понятийный аппарат. Некоторые ключевые термины:
+    </p>
+
+    <dl class="terms">
+      <div class="term">
+        <dt>Дефект</dt>
+        <dd>Физический или психический недостаток, вызывающий нарушение нормального развития.</dd>
+      </div>
+      <div class="term">
+        <dt>Умственная отсталость</dt>
+        <dd>Стойкое нарушение познавательной деятельности, возникающее вследствие органического поражения головного мозга.</dd>
+      </div>
+      <div class="term">
+        <dt>Дисграфия</dt>
+        <dd>Частичное специфическое расстройство процесса письма (тяжёлая степень — аграфия).</dd>
+      </div>
+      <div class="term">
+        <dt>Дизартрия</dt>
+        <dd>Расстройство артикуляции, вызванное недостаточной иннервацией речевого аппарата.</dd>
+      </div>
+      <div class="term">
+        <dt>ДЦП (детский церебральный паралич)</dt>
+        <dd>Группа двигательных расстройств, вызванных нарушениями контроля со стороны ЦНС за функциями мышц.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 4 -->
+  <section id="section-4" hidden>
+    <h2>Методы работы</h2>
+
+    <p>
+      Дефектолог в своей работе использует как общие педагогические, так и специальные методы,
+      адаптированные под возможности человека с ОВЗ:
+    </p>
+
+    <ul class="methods">
+      <li>
+        <strong>Словесные методы (объяснение, рассказ, беседа)</strong>
+        <span>Требуют упрощения речи, опоры на сенсорный опыт и постоянного контроля понимания.</span>
+      </li>
+      <li>
+        <strong>Наглядные методы (иллюстрации, демонстрации)</strong>
+        <span>Широко применяются для формирования и развития словесно-логического мышления.</span>
+      </li>
+      <li>
+        <strong>Практические методы</strong>
+        <span>Предполагают выполнение заданий, часто с вербализацией каждого этапа действия и использованием алгоритмов для самопроверки.</span>
+      </li>
+      <li>
+        <strong>Активные и исследовательские методы</strong>
+        <span>Моделирование, экспериментирование, проблемное изложение, частично-поисковый метод, которые стимулируют познавательную активность.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section id="section-5" hidden>
+    <h2>Профессия дефектолога сегодня</h2>
+
+    <p>
+      Дефектолог — это специалист, который помогает детям, подросткам и взрослым с особыми
+      образовательными потребностями познавать окружающий мир, преодолевать трудности,
+      развивать бытовые навыки и адаптироваться в обществе. Профессия находится на стыке
+      медицины, педагогики и психологии.
+    </p>
+
+    <p>
+      Специализации дефектологов соответствуют основным отраслям науки: тифлопедагог работает
+      с детьми с нарушениями зрения, сурдопедагог — с нарушениями слуха, олигофренопедагог —
+      с ментальными нарушениями. В работе они используют коррекционные методики, часто в игровой
+      форме, направленные на развитие мышления, памяти, внимания, речи, моторики и навыков общения.
+    </p>
+
+    <div class="card">
+      <p style="margin-bottom:0">
+        Главная задача дефектолога — не «вылечить» дефект, а найти обходные пути обучения,
+        помочь человеку максимально развить свои способности и адаптироваться к жизни в обществе.
+      </p>
+    </div>
+
+    <h3>Современные тенденции</h3>
+
+    <p>
+      В современной дефектологии (и специальном образовании) наблюдается сдвиг от
+      «коррекционной» парадигмы, ориентированной на исправление недостатков, к «ресурсной»
+      и «биопсихосоциальной» модели. Это означает переход от модели «исправления недостатков»
+      к модели выявления и развития потенциала человека в контексте его жизненной ситуации.
+    </p>
+
+    <p>
+      Также усиливается тенденция к междисциплинарности: подготовка специалистов всё больше
+      строится на интеграции знаний из педагогики, клинической психологии, нейрофизиологии,
+      психиатрии, педиатрии и социальной работы. Современный дефектолог должен понимать
+      целостную картину развития человека с ОВЗ и уметь работать в команде специалистов.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  Дефектология — это интересно! · учебный сайт
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.nav button');
+  const sections = document.querySelectorAll('main section');
+
+  function showSection(id){
+    sections.forEach(s => { s.hidden = (s.id !== id); });
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+
+    // плавно прокручиваем к выбранному разделу
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => showSection(btn.dataset.target));
+  });
+</script>
+
+</body>
+</html>
